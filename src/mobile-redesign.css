@@ -1,0 +1,902 @@
+/* Complete Mobile Redesign - Modern & Clean */
+
+/* Mobile Only Styles - Complete Override */
+@media screen and (max-width: 768px) {
+
+  /* === RESET & BASE === */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    background: #ffffff;
+    color: #1a1a1a;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .App {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .section {
+    padding: 0;
+    margin: 0;
+  }
+
+  /* === MOBILE NAVBAR === */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+  }
+
+  .nav-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-logo .logo-svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-logo .logo-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .nav-logo .logo-tagline {
+    display: none;
+  }
+
+  /* Mobile Menu Button */
+  .mobile-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .mobile-toggle span {
+    width: 24px;
+    height: 2px;
+    background: #1a1a1a;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Full Screen Mobile Menu */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+    gap: 8px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links.mobile-open {
+    transform: translateX(0);
+  }
+
+  .nav-links a {
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #1a1a1a;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: background 0.2s;
+  }
+
+  .nav-links a:active {
+    background: #f5f5f5;
+  }
+
+  .nav-cta {
+    margin-top: auto;
+    margin-bottom: 32px;
+    background: #25d366;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* === HERO SECTION - MOBILE === */
+  .hero {
+    margin-top: 60px;
+    padding: 24px 16px 32px;
+    background: linear-gradient(180deg, #fef9f3 0%, #ffffff 100%);
+    min-height: auto;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+  }
+
+  .hero-title .highlight {
+    color: #f39c12;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  /* Feature Pills */
+  .hero-features {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .feature-badge {
+    background: white;
+    padding: 8px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .feature-icon {
+    color: #4caf50;
+    margin-right: 4px;
+  }
+
+  /* CTA Buttons */
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .btn {
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+  }
+
+  .btn-whatsapp svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Hero Image */
+  .hero-image {
+    position: relative;
+  }
+
+  .hero-product-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .floating-badge {
+    display: none;
+  }
+
+  /* === INGREDIENTS SECTION - MOBILE === */
+  .ingredients {
+    padding: 32px 16px;
+    background: #f8f8f8;
+  }
+
+  .section-title {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+    text-align: center;
+    color: #666;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* Ingredient Cards - Vertical Stack */
+  .ingredients-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ingredient-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+    cursor: default;
+  }
+
+  .ingredient-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #f5f5f5;
+  }
+
+  .seed-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ingredient-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ingredient-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .ingredient-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .ingredient-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .benefit-tag {
+    font-size: 11px;
+    padding: 4px 8px;
+    background: #f0f8ff;
+    color: #2563eb;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  /* Ingredients CTA */
+  .ingredients-cta {
+    margin-top: 24px;
+    padding: 20px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+  }
+
+  .ingredients-cta h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .ingredients-cta p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+  .btn-primary {
+    background: #f39c12;
+    color: white;
+    width: 100%;
+  }
+
+  /* === BENEFITS SECTION - MOBILE === */
+  .benefits {
+    padding: 32px 16px;
+    background: white;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .benefit-card {
+    background: #f8f8f8;
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+  }
+
+  .benefit-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .benefit-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+
+  .benefit-description {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  /* Comparison Section */
+  .comparison-section {
+    margin-top: 24px;
+  }
+
+  .comparison-title {
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+  }
+
+  .comparison-table {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+  }
+
+  .table-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    padding: 12px 8px;
+    background: #f39c12;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+  }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    padding: 12px 8px;
+    font-size: 13px;
+    border-bottom: 1px solid #f5f5f5;
+    text-align: center;
+  }
+
+  .table-row:last-child {
+    border-bottom: none;
+  }
+
+  .feature-name {
+    font-weight: 500;
+    text-align: left;
+    padding-left: 4px;
+  }
+
+  .regular-value {
+    color: #999;
+  }
+
+  .sattva-value {
+    color: #4caf50;
+    font-weight: 600;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #fef9f3 0%, #fff8e1 100%);
+    border-radius: 16px;
+    text-align: center;
+  }
+
+  .cta-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+  /* === TESTIMONIALS SECTION - MOBILE === */
+  .testimonials {
+    padding: 32px 16px;
+    background: #f8f8f8;
+  }
+
+  .testimonials-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+    touch-action: pan-y;
+  }
+
+  .testimonial-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: relative;
+    margin: 0 24px;
+  }
+
+  .quote-icon {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 24px;
+    color: #f39c12;
+    opacity: 0.3;
+    font-family: Georgia, serif;
+  }
+
+  .testimonial-content {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 16px;
+    padding-top: 8px;
+  }
+
+  .rating {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+
+  .star {
+    color: #fbbf24;
+    font-size: 16px;
+  }
+
+  .testimonial-author {
+    text-align: center;
+  }
+
+  .testimonial-author h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+  }
+
+  .testimonial-author p {
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* Navigation Buttons */
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    border: 1px solid #e0e0e0;
+    color: #666;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    z-index: 2;
+  }
+
+  .nav-btn.prev {
+    left: 0;
+  }
+
+  .nav-btn.next {
+    right: 0;
+  }
+
+  /* Dots */
+  .testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .dot.active {
+    width: 20px;
+    border-radius: 3px;
+    background: #f39c12;
+  }
+
+  /* Trust Badges */
+  .trust-badges {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .trust-badge {
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #f0f0f0;
+  }
+
+  .badge-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f39c12;
+    margin-bottom: 4px;
+  }
+
+  .badge-text {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+  }
+
+  /* === FOOTER - MOBILE === */
+  .footer {
+    background: #1a1a1a;
+    color: white;
+    padding: 32px 16px;
+    margin-top: 32px;
+  }
+
+  .footer-simple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+
+  /* Footer Logo */
+  .footer-logo-section .logo-svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .footer-logo-section .logo-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #f39c12;
+    margin-top: 8px;
+  }
+
+  .footer-logo-section .logo-tagline {
+    display: none;
+  }
+
+  /* Footer Info */
+  .footer-info {
+    display: flex;
+    gap: 24px;
+    font-size: 14px;
+    color: #ccc;
+  }
+
+  .footer-phone,
+  .footer-location {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Footer WhatsApp Button */
+  .footer-whatsapp-btn {
+    background: #25d366;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 28px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    margin: 8px 0;
+    transition: transform 0.2s;
+  }
+
+  .footer-whatsapp-btn:active {
+    transform: scale(0.98);
+  }
+
+  .footer-whatsapp-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Footer Copyright */
+  .footer-copyright {
+    font-size: 12px;
+    color: #666;
+    margin: 8px 0 0 0;
+  }
+
+  /* === FLOATING WHATSAPP - MOBILE === */
+  .floating-whatsapp {
+    position: fixed;
+    bottom: 24px;
+    right: 16px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    text-decoration: none;
+    color: white;
+  }
+
+  .floating-whatsapp svg {
+    width: 28px;
+    height: 28px;
+    fill: white;
+  }
+
+  .floating-whatsapp:active {
+    transform: scale(0.95);
+  }
+}
+
+/* === EXTRA SMALL DEVICES === */
+@media screen and (max-width: 380px) {
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ingredient-image {
+    width: 56px;
+    height: 56px;
+  }
+
+  .testimonial-card {
+    margin: 0 16px;
+    padding: 20px 16px;
+  }
+
+  .trust-badges {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === LANDSCAPE MODE === */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    padding: 16px;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hero-text {
+    text-align: left;
+  }
+
+  .hero-features {
+    justify-content: flex-start;
+  }
+
+  .hero-cta {
+    flex-direction: row;
+  }
+
+  .hero-product-image {
+    height: 200px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trust-badges {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* === SAFE AREAS === */
+@supports (padding: max(0px)) {
+  @media screen and (max-width: 768px) {
+    .navbar {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .footer {
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+
+    .floating-whatsapp {
+      bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* === ANIMATIONS === */
+@media screen and (max-width: 768px) {
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-text,
+  .ingredient-card,
+  .benefit-card,
+  .testimonial-card {
+    animation: slideUp 0.5s ease-out;
+  }
+}
+
+/* === SCROLLBAR === */
+@media screen and (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+}

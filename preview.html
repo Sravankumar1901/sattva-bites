@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sattva Bites - Wholesome Energy in Every Bite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: #2c1810;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff8e1 0%, #fff3e0 100%);
+            display: flex;
+            align-items: center;
+            padding: 100px 0 80px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #5a4a42;
+            margin-bottom: 32px;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .feature-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #f39c12;
+            border: 2px solid #f39c12;
+            margin-left: 20px;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #8d6e63;
+            box-shadow: 0 20px 40px rgba(243, 156, 18, 0.2);
+        }
+
+        /* Ingredients Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            text-align: center;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .ingredient-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .ingredient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Products Section */
+        .products {
+            background: #fafafa;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c1810;
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f39c12;
+            margin-bottom: 8px;
+        }
+
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-features {
+                justify-content: center;
+            }
+
+            .ingredients-grid,
+            .products-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Ancient Wisdom,<br>
+                        <span class="highlight">Modern Nutrition</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Handcrafted laddus made with premium seeds, nuts, and pure jaggery.
+                        Experience the perfect blend of taste and health in every bite.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature-badge">
+                            <span>✓</span> No Refined Sugar
+                        </div>
+                        <div class="feature-badge">
+                            <span>✓</span> 6 Superfoods
+                        </div>
+                        <div class="feature-badge">
+                            <span>✓</span> 100% Natural
+                        </div>
+                    </div>
+                    <div class="hero-cta">
+                        <a href="https://wa.me/919999999999?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20Sattva%20Bites%20healthy%20laddus!"
+                           class="btn btn-whatsapp" target="_blank">
+                            📱 Order Now on WhatsApp
+                        </a>
+                        <a href="#products" class="btn btn-secondary">
+                            Explore Products
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        Your Laddu Image Here
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Premium Ingredients</h2>
+            <p class="section-subtitle">
+                Six superfoods carefully selected for maximum nutrition and authentic taste
+            </p>
+            <div class="ingredients-grid">
+                <div class="ingredient-card">
+                    <h3>🌰 Flax Seeds</h3>
+                    <p>Rich in Omega-3 fatty acids</p>
+                </div>
+                <div class="ingredient-card">
+                    <h3>🎃 Pumpkin Seeds</h3>
+                    <p>Loaded with zinc and magnesium</p>
+                </div>
+                <div class="ingredient-card">
+                    <h3>🥜 Groundnuts</h3>
+                    <p>Excellent source of protein</p>
+                </div>
+                <div class="ingredient-card">
+                    <h3>⚪ Sesame Seeds</h3>
+                    <p>Rich in calcium for bone health</p>
+                </div>
+                <div class="ingredient-card">
+                    <h3>🌻 Sunflower Seeds</h3>
+                    <p>Natural source of Vitamin E</p>
+                </div>
+                <div class="ingredient-card">
+                    <h3>🥥 Coconut</h3>
+                    <p>Quick energy and MCT fats</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section products" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Healthy Laddus</h2>
+            <p class="section-subtitle">
+                Choose from our range of nutritious laddus, each crafted for specific health needs
+            </p>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-info">
+                        <h3 class="product-name">Classic Energy Laddu</h3>
+                        <p>Traditional recipe with all six superfoods</p>
+                        <p><strong>₹299/box</strong></p>
+                        <br>
+                        <a href="https://wa.me/919999999999?text=Hi,%20I%20want%20to%20order%20Classic%20Energy%20Laddu"
+                           class="btn btn-whatsapp" target="_blank">Order Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-info">
+                        <h3 class="product-name">Protein Power Laddu</h3>
+                        <p>Extra groundnuts for fitness enthusiasts</p>
+                        <p><strong>₹349/box</strong></p>
+                        <br>
+                        <a href="https://wa.me/919999999999?text=Hi,%20I%20want%20to%20order%20Protein%20Power%20Laddu"
+                           class="btn btn-whatsapp" target="_blank">Order Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-info">
+                        <h3 class="product-name">Immunity Booster Laddu</h3>
+                        <p>Enhanced with extra seeds for immunity</p>
+                        <p><strong>₹329/box</strong></p>
+                        <br>
+                        <a href="https://wa.me/919999999999?text=Hi,%20I%20want%20to%20order%20Immunity%20Booster%20Laddu"
+                           class="btn btn-whatsapp" target="_blank">Order Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-info">
+                        <h3 class="product-name">Kids Special Laddu</h3>
+                        <p>Milder taste, perfect for children</p>
+                        <p><strong>₹279/box</strong></p>
+                        <br>
+                        <a href="https://wa.me/919999999999?text=Hi,%20I%20want%20to%20order%20Kids%20Special%20Laddu"
+                           class="btn btn-whatsapp" target="_blank">Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Sattva Bites?</h2>
+            <p class="section-subtitle">
+                Experience the perfect blend of taste and nutrition with every laddu
+            </p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Sustained Energy</h3>
+                    <p>Natural sugars from jaggery provide long-lasting energy</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Brain Power</h3>
+                    <p>Omega-3 and healthy fats boost cognitive function</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Muscle Health</h3>
+                    <p>Plant-based proteins support muscle growth</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">❤️</div>
+                    <h3>Heart Healthy</h3>
+                    <p>Good fats help maintain healthy cholesterol</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🦴</div>
+                    <h3>Bone Strength</h3>
+                    <p>Calcium and minerals support bone health</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Immunity Boost</h3>
+                    <p>Antioxidants strengthen your immune system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 class="footer-logo">Sattva Bites</h3>
+                    <p>Wholesome Energy in Every Bite</p>
+                    <p style="margin-top: 10px; color: #ccc;">
+                        Traditional Indian laddus made with love, care, and the finest natural ingredients.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: #f39c12; margin-bottom: 15px;">Contact</h4>
+                    <p>📞 +91 99999 99999</p>
+                    <p>📧 info@sattvabites.com</p>
+                    <p>⏰ Mon-Sat: 9 AM - 7 PM</p>
+                </div>
+                <div>
+                    <h4 style="color: #f39c12; margin-bottom: 15px;">Quick Links</h4>
+                    <p><a href="#products" style="color: #ccc; text-decoration: none;">Our Products</a></p>
+                    <p><a href="#ingredients" style="color: #ccc; text-decoration: none;">Ingredients</a></p>
+                    <p><a href="#benefits" style="color: #ccc; text-decoration: none;">Health Benefits</a></p>
+                </div>
+                <div>
+                    <h4 style="color: #f39c12; margin-bottom: 15px;">Order Now</h4>
+                    <p style="color: #ccc; margin-bottom: 15px;">Get fresh laddus delivered to your doorstep</p>
+                    <a href="https://wa.me/919999999999" class="btn btn-whatsapp" target="_blank">
+                        WhatsApp Us
+                    </a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: #999;">
+                <p>&copy; 2024 Sattva Bites. All rights reserved. | Made with ❤️ in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919999999999?text=Hi,%20I%20would%20like%20to%20know%20more%20about%20Sattva%20Bites!"
+       class="floating-whatsapp"
+       target="_blank">
+        💬
+    </a>
+</body>
+</html>

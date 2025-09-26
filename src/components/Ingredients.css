@@ -1,0 +1,167 @@
+.ingredients {
+  background: #fafafa;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.ingredient-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-align: center;
+}
+
+.ingredient-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border-color: var(--accent-color, #f39c12);
+}
+
+.ingredient-card.active {
+  border-color: var(--accent-color, #f39c12);
+  background: linear-gradient(to bottom, white, rgba(243, 156, 18, 0.05));
+}
+
+.ingredient-image {
+  margin-bottom: 20px;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.seed-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.ingredient-card:hover .ingredient-image {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.ingredient-card:hover .seed-image {
+  transform: scale(1.1);
+}
+
+.seed-icon-wrapper {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 224, 178, 0.2), rgba(255, 204, 128, 0.2));
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.ingredient-card:hover .seed-icon-wrapper {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, rgba(255, 224, 178, 0.3), rgba(255, 204, 128, 0.3));
+}
+
+.image-placeholder-small {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+  border-radius: 50%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #8d6e63;
+}
+
+.ingredient-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c1810;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.hindi-name {
+  font-size: 0.9rem;
+  color: #8d6e63;
+  font-weight: 400;
+}
+
+.ingredient-desc {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ingredient-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.benefit-tag {
+  padding: 6px 12px;
+  background: #fff3e0;
+  color: #e67e22;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ingredients-cta {
+  text-align: center;
+  padding: 60px 40px;
+  background: linear-gradient(135deg, #fff8e1, #fff3e0);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(243, 156, 18, 0.1);
+}
+
+.ingredients-cta h3 {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  color: #2c1810;
+}
+
+.ingredients-cta p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+  .ingredients-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ingredient-card {
+    padding: 20px;
+  }
+
+  .ingredients-cta {
+    padding: 40px 20px;
+  }
+
+  .ingredients-cta h3 {
+    font-size: 1.5rem;
+  }
+}

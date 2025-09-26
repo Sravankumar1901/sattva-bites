@@ -1,0 +1,220 @@
+/* Clean, Simple Footer for Web & Mobile */
+
+.footer {
+  background: #2c1810;
+  color: white;
+  padding: 60px 0 30px;
+  margin-top: 80px;
+}
+
+/* Desktop Footer - Clean Horizontal Layout */
+@media (min-width: 769px) {
+  .footer-simple {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .footer-logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-logo-section .logo-svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-logo-section .logo-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f39c12;
+  }
+
+  .footer-logo-section .logo-tagline {
+    font-size: 0.875rem;
+    color: #ffcc80;
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+
+  .footer-info {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    font-size: 1rem;
+  }
+
+  .footer-phone,
+  .footer-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    margin: 0;
+  }
+
+  .footer-phone a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .footer-phone a:hover {
+    color: #f39c12;
+  }
+
+  .footer-whatsapp-btn {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  }
+
+  .footer-whatsapp-btn:hover {
+    background: #128C7E;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  }
+
+  .footer-whatsapp-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer-copyright {
+    text-align: center;
+    font-size: 0.875rem;
+    color: #999;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Mobile Footer - Already handled in mobile CSS */
+@media (max-width: 768px) {
+  .footer-simple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .footer-logo-section .logo-svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer-logo-section .logo-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #f39c12;
+    margin-top: 8px;
+  }
+
+  .footer-logo-section .logo-tagline {
+    display: none;
+  }
+
+  .footer-info {
+    display: flex;
+    gap: 30px;
+    font-size: 0.875rem;
+    color: #ccc;
+  }
+
+  .footer-phone,
+  .footer-location {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-whatsapp-btn {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .footer-whatsapp-btn:active {
+    transform: scale(0.98);
+  }
+
+  .footer-whatsapp-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-copyright {
+    font-size: 0.75rem;
+    color: #999;
+    margin-top: 8px;
+  }
+}
+
+/* Remove old styles that are no longer needed */
+.footer-content,
+.footer-brand,
+.footer-section,
+.footer-description,
+.social-links,
+.footer-bottom,
+.footer-tagline,
+.footer-logo {
+  /* These are replaced by the new simple layout */
+}
+
+/* Contact info styling */
+.contact-info {
+  display: flex;
+  gap: 16px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.contact-item:hover {
+  color: #f39c12;
+}
+
+.contact-icon {
+  font-size: 14px;
+}
+
+.footer-cta {
+  text-align: center;
+}
